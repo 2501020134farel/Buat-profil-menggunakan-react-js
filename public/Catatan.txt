@@ -1,0 +1,43 @@
+File konfigurasi
+File	                      Kegunaan
+package.json	Daftar paket (React, TypeScript, Vite) dan perintah seperti npm run dev
+vite.config.ts	Pengaturan Vite, alat yang menjalankan proyek
+tsconfig.json	Aturan TypeScript
+index.html	Halaman dasar dengan satu <div id="root"> tempat React tampil
+
+Kode utama (src/)
+File	                         Kegunaan
+main.tsx	Titik awal: memasang App ke #root dan memuat CSS
+App.tsx	        Menyusun semua komponen jadi satu halaman dan mengirim data lewat props
+types.ts	Mendefinisikan bentuk data (NavItem, Skill, Education, SocialLink)
+data/data.ts	Menyimpan isi konten (menu, skill, pendidikan, sosmed, teks mengetik) agar mudah diedit
+hooks.ts	Logika interaktif: tema gelap/terang, efek mengetik, animasi scroll, menu aktif
+index.css	Seluruh tampilan: warna, tata letak, mode gelap, responsif
+
+Komponen (src/components/)	
+File	               Kegunaan                      						Props
+Navbar	           Menu atas, tombol tema, dan hamburger	   		logoText, logoAccent, items, activeId, theme, onToggleTheme
+ProfileHeader	   Judul, foto, nama, NIM, dan teks mengetik  	   		title, photo, name, nim, roles
+About	           Bagian deskripsi diri	                   		heading, text
+SkillSection	   Wadah bagian                                    		skill title, accent, intro, skills
+SkillCard	   Satu kartu                                     		skill icon, title, description
+EducationSection   Wadah riwayat pendidikan	                   		heading, items
+EducationCard	   Satu kartu pendidikan	                   		level, school
+ContactSection	   Wadah bagian                                    		sosmed heading, links
+ContactLink	   Satu baris                                      		link sosmed platform, label, url
+Footer	           Garis dan teks hak cipta	                   		text
+Reveal	           Pembungkus agar isinya muncul dengan animasi saat di-scroll	children
+
+Hooks di hooks.ts
+useTheme mengganti tema terang/gelap dan menyimpannya di browser.
+useTyping membuat teks tampil seperti diketik.
+useReveal mendeteksi elemen masuk layar untuk memicu animasi.
+useActiveSection mengetahui bagian halaman yang sedang dilihat, supaya menu ikut menyala.
+Alur kerjanya
+
+data.ts menyimpan isi, lalu App.tsx mengambilnya dan mengirimnya ke komponen lewat props. Setiap komponen hanya menampilkan data yang diterimanya, dan index.css mengatur tampilannya.
+
+Versi html-css-js
+index.html berisi struktur dan isi halaman.
+style.css berisi tampilan.
+script.js berisi fitur interaktif yang sama seperti hooks.ts: tema, menu hamburger, efek mengetik, animasi scroll, dan menu aktif.
